@@ -2,7 +2,7 @@
 
 Estimating boat speed, stroke rate and crew synchronisation in rowing/paddling races **from race video alone**, starting with Kerala's snake boat races (Vallam Kali / Chundan Vallam) and extending to other races worldwide.
 
-> **Status (2026-12-17): Planning & data collection.** No code yet. See [Project status](#project-status).
+> **Status (2026-12-17): Planning & data collection. Public boat datasets downloaded.** No code yet. See [Project status](#project-status).
 
 ---
 
@@ -85,6 +85,25 @@ All candidate footage, official results and related datasets are tracked in **[`
 | Related Work & Datasets | Papers and datasets to reuse |
 | Milestones | Project plan and status |
 
+### Public datasets (downloaded)
+
+Used to pre-train the boat detector before fine-tuning on snake boat frames. All are CC BY 4.0 from Roboflow Universe, in YOLOv8 format. Images are **not** stored in git; fetch them with:
+
+```bash
+export ROBOFLOW_API_KEY=...      # free key from the Roboflow dashboard
+python data/download_datasets.py # -> data/external/<name>/
+```
+
+| Dataset | Images (train / valid / test) | Classes | Why it matters |
+|---|---|---|---|
+| [Dragon Boats v44](https://universe.roboflow.com/dragonwork/dragon-boats) | 14,231 (12,439 / 1,200 / 592) | `head`, `tail` | Bow and stern boxes: exactly what the boat-length speed method needs |
+| [Rowing Boats v2](https://universe.roboflow.com/william-laverty-kqauo/rowing-boats) | 2,795 (2,445 / 234 / 116) | `Rowing Boat` | General boat detector pre-training |
+| [Rowing_by_PH v3](https://universe.roboflow.com/rowing-llkwt/rowing_by_ph) | 137 (132 / 3 / 2) | `Boat`, `Oar` | Oar boxes for stroke-rhythm experiments (small) |
+
+Not available: *OldData* (Boat/Canoe/SUP/Person, 1,432 images) has no exportable version. The canoe sprint paper (Ziegler et al. 2026) has **no public data or code**. Its footage (4K, 25 fps; German Qualifiers 2023, 2023 World Championships Duisburg, 2024 World Cup Poznań) and 54 GPS/gyro tracks were collected with IAT Leipzig and the German Canoe Federation. The authors can be asked directly.
+
+No public snake boat dataset exists, so that has to be built (Video Catalog).
+
 **Most useful footage for speed:** a camera fixed in one spot on the bank (pans and zooms are fine), no cuts, a race with a published time, and fixed landmarks visible on the shore.
 **Useful for training only:** handheld or moving-camera clips and close-ups. Good for detector and paddle-motion training, not for speed.
 
@@ -95,7 +114,7 @@ Main footage sources: Kerala Tourism video gallery (Nehru Trophy, Champions Boat
 | # | Milestone | Status |
 |---|---|---|
 | 0 | Problem definition & approach | ✅ Done |
-| 1 | Literature & dataset survey | ✅ Initial pass done |
+| 1 | Literature & dataset survey; public boat datasets downloaded | ✅ Done |
 | 2 | Video catalogue (target 30–50 candidate videos) | 🟡 In progress |
 | 3 | Official results / course lengths / boat lengths collected | 🟡 In progress |
 | 4 | Annotation protocol (bow/stern, landmark gates, stroke counts) | ⬜ Not started |
@@ -110,8 +129,9 @@ Main footage sources: Kerala Tourism video gallery (Nehru Trophy, Champions Boat
 **Next actions**
 1. Fill the Video Catalog to 30–50 entries; prioritise fixed-camera, cut-free race footage with official times.
 2. Collect official times, course lengths and boat lengths for each catalogued race.
-3. Check whether the canoe sprint paper's authors can share data or code.
-4. Plan filming from fixed positions on the bank at an upcoming race.
+3. Ask the canoe sprint paper's authors (Leipzig) whether they can share data or code.
+4. Baseline: train YOLO on Dragon Boats (head/tail) and test it on snake boat frames.
+5. Plan filming from fixed positions on the bank at an upcoming race.
 
 ## 7. Planned tech stack
 Python · PyTorch · Ultralytics YOLO · ByteTrack/BoT-SORT · OpenCV (optical flow, feature matching, homography) · MMPose/RTMPose or YOLO-pose · NumPy/SciPy (signal processing) · pandas.
