@@ -6,7 +6,7 @@ The downloaded **data only** (videos, image datasets, paper PDFs) lives in Googl
 
 | Drive folder | Contents | Status (2026-12-17) |
 |---|---|---|
-| `01 Snake boat races (Kerala)` | Wikimedia Commons race videos (license and author per video: [`manifests/commons_manifest_kerala_videos.csv`](manifests/commons_manifest_kerala_videos.csv)) | Videos not downloaded yet, see [checklist](DATA_COLLECTION_CHECKLIST.md) |
+| `01 Snake boat races (Kerala)` | Wikimedia Commons race videos (license and author per video: [`manifests/commons_manifest_kerala_videos.csv`](manifests/commons_manifest_kerala_videos.csv)) | Videos not downloaded yet, see the [roadmap](../README.md#️-data-collection-roadmap) |
 | `02 Rowing` | Commons / Pexels / archive.org rowing race videos | Empty |
 | `03 Canoe sprint and kayak` | Canoe sprint and kayak race videos | Empty |
 | `04 Dragon boat` | Dragon boat race videos | Empty |
@@ -39,4 +39,4 @@ YouTube and other streaming videos (race broadcasts, World Rowing, ICF): their t
 
 ## Why cloud sessions can't fill the video folders
 
-Wikimedia Commons answers HTTP 429 (too many requests) to the cloud servers Claude runs on, for the API, the file server and a browser alike. Run the downloads on your own computer: see [`DATA_COLLECTION_CHECKLIST.md`](DATA_COLLECTION_CHECKLIST.md).
+Wikimedia Commons answers HTTP 429 (too many requests) to the cloud servers Claude runs on, for the API, the file server and a browser alike. Run the downloads on your own computer: see the [roadmap in the README](../README.md#️-data-collection-roadmap).

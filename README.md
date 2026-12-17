@@ -2,7 +2,82 @@
 
 Estimating boat speed, stroke rate and crew synchronisation in rowing/paddling races **from race video alone**, starting with Kerala's snake boat races (Vallam Kali / Chundan Vallam) and extending to other races worldwide.
 
-> **Status (2026-12-17): Planning & data collection. Public boat datasets downloaded.** No code yet. See [Project status](#project-status).
+> **Status (2026-12-17): Data collection.** No model code yet. **Start with the roadmap below**: it is the only to-do list.
+
+---
+
+## 🗺️ Data collection roadmap
+
+**Where things live**
+- **Google Drive** (account piyushxdev): one folder, [**Boat speed project - race videos and data**](https://drive.google.com/drive/folders/1663-cv98vy-bJcpSSvYoTO2bGObKmaOq). **Data only**: videos, image datasets, paper PDFs.
+- **This repo**: everything else. Scripts in [`data/scripts/`](data/scripts/), source lists in [`data/VIDEO_SOURCES.md`](data/VIDEO_SOURCES.md) and [`data/source_index/`](data/source_index/), license lists in [`data/manifests/`](data/manifests/), race times in [`data/RACE_FACTS.md`](data/RACE_FACTS.md).
+
+### ✅ Step 0: Done
+
+| What | Where |
+|---|---|
+| 5 labelled boat image datasets (~7,400 images): dragon boats, rowing boats, boat detection, kayaks, vessel segmentation. All CC BY 4.0 or Public Domain | Drive `05 Datasets` (big ones split into chunk zips: unzip all chunks of a dataset into **one** folder) |
+| 2 papers: canoe sprint speed/stroke rate (arXiv 2602.22941), rowing eights speed (Young 2021) | Drive `06 Papers` |
+| Source research: 135 free-to-download sources and 81 needing permission, with links and licenses | [`data/VIDEO_SOURCES.md`](data/VIDEO_SOURCES.md) |
+| Download scripts written | [`data/scripts/`](data/scripts/) |
+| Official NTBR finish times 2024–2026 and course lengths | [`data/RACE_FACTS.md`](data/RACE_FACTS.md) |
+| Footage request emailed to the NTBR Society and Kerala Tourism (Dec 17) | waiting for reply |
+| Searched Kaggle and Hugging Face: nothing usable | – |
+
+### 👤 Step 1: Download the free videos (you, on your laptop)
+
+Claude can't do this: Wikimedia blocks cloud servers (error 429). It must run on your computer.
+
+- [ ] **Kerala snake boat videos** (17 videos, ~1.4 GB, all CC BY-SA 4.0). Easiest: open each `page` link in [`data/manifests/commons_manifest_kerala_videos.csv`](data/manifests/commons_manifest_kerala_videos.csv), click **Download** on the Commons page. Or in PowerShell:
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File .\data\scripts\download_kerala_videos.ps1 -Contact "your email"
+  ```
+  (saves to `Desktop\Boat race videos\...`; re-run if it stops)
+- [ ] **Upload** the videos to Drive `01 Snake boat races (Kerala)` by drag and drop on drive.google.com.
+- [ ] **Rowing, canoe/kayak, dragon boat videos** (Commons, Pexels, archive.org; ~100 sources). First put your email in the `UA = ...` line (line 54) of [`data/scripts/fetch_free_boat_data_v3.py`](data/scripts/fetch_free_boat_data_v3.py), then:
+  ```
+  python data/scripts/fetch_free_boat_data_v3.py --out "C:\Users\<you>\Desktop\Boat race videos" --dry-run   # check list
+  python data/scripts/fetch_free_boat_data_v3.py --out "C:\Users\<you>\Desktop\Boat race videos"
+  ```
+  Upload each category into Drive `02 Rowing`, `03 Canoe sprint and kayak`, `04 Dragon boat`. The script writes license lists into `00 Index and tools`: put those in `data/manifests/` in this repo (not on Drive).
+- [ ] **2 missing papers**: ARrow EuroVis 2023 and Hildebrand ISBS (links in `VIDEO_SOURCES.md` → Papers). Download in the browser, upload to Drive `06 Papers`.
+
+### 📩 Step 2: Get permission for YouTube / TV footage (you)
+
+The full race broadcasts (best footage for speed) are on YouTube and TV sites. **Never download them without written permission.** All 81 are listed in [`data/VIDEO_SOURCES.md`](data/VIDEO_SOURCES.md) Part B with a *Who to ask* column.
+
+- [ ] Follow up the Dec 17 emails: **Nehru Trophy Boat Race Society** (nehrutrophy.nic.in) and **Director of Tourism, Kerala**. Ask for raw race footage of NTBR 2024–2026 heats and finals.
+- [ ] Email the **TV channels** that posted the NTBR full broadcasts on YouTube (43 Kerala sources).
+- [ ] Optional: World Rowing / ICF / Olympics for rowing and canoe sprint footage (33 sources).
+- [ ] Optional: ask the canoe sprint paper authors (Ziegler et al., IAT Leipzig) for their video + GPS data.
+- [ ] When someone says yes: write it in the *Permission* column of `VIDEO_SOURCES.md`, then download and upload to Drive.
+
+### 📏 Step 3: Ground-truth numbers (you)
+
+Needed to check if the model's speeds are right. Fill [`data/project_tracker.xlsx`](data/project_tracker.xlsx) and [`data/RACE_FACTS.md`](data/RACE_FACTS.md).
+
+- [ ] Finish time of every race/heat you have video of.
+- [ ] Exact course length per venue (ask NTBR Society; CBL venues from Kerala Tourism).
+- [ ] Length of each snake boat seen in the videos.
+- [ ] For each video: fixed camera or not, camera cuts, visible shore landmarks, fps (sheet *Video Catalog*).
+
+### 🎥 Step 4: Film your own footage (you, at the next race)
+
+The most useful data of all.
+
+- [ ] Tripod on the bank at fixed spots with landmarks in view (posts, pavilions, buildings).
+- [ ] Phone at **60 fps or more**, no zooming during a pass, no cuts.
+- [ ] Note place, time and which heat/boats are in each clip.
+- [ ] If possible, a GPS logger on one boat for true speed.
+
+### 🔜 After data collection
+
+Annotate bow/stern passes and stroke counts → fine-tune boat detector → speed and stroke-rate pipeline (see sections 3 and 6).
+
+### Rules
+- Download only free licenses (CC BY, CC BY-SA, CC0, Public Domain, Pexels/Mixkit). Credit the author for CC BY / CC BY-SA.
+- No YouTube or TV downloads without permission.
+- Drive = data only. Everything else goes in this repo.
 
 ---
 
@@ -74,50 +149,17 @@ Estimating boat speed, stroke rate and crew synchronisation in rowing/paddling r
 
 ## 5. Data
 
-**What's left to collect, step by step: [`data/DATA_COLLECTION_CHECKLIST.md`](data/DATA_COLLECTION_CHECKLIST.md).** Every source found so far (free vs. needs permission): [`data/VIDEO_SOURCES.md`](data/VIDEO_SOURCES.md). Downloaded data (videos, datasets, PDFs) lives only in the Google Drive folder *Boat speed project - race videos and data* ([`data/DRIVE_FOLDER.md`](data/DRIVE_FOLDER.md)); scripts, source indexes ([`data/source_index/`](data/source_index/)), race facts ([`data/RACE_FACTS.md`](data/RACE_FACTS.md)) and notes live in git.
-
-All candidate footage, official results and related datasets are tracked in **[`data/project_tracker.xlsx`](data/project_tracker.xlsx)**:
-
-| Sheet | Contents |
-|---|---|
-| Legend | How to fill in the workbook |
-| Video Catalog | One row per candidate video: race, heat, camera type, cuts, landmarks, official time; auto-computes average speed |
-| Race Results | Official times and course lengths per race/heat |
-| Footage Sources | Where race footage and results come from |
-| Related Work & Datasets | Papers and datasets to reuse |
-| Milestones | Project plan and status |
-
-### Public datasets (downloaded)
-
-Used to pre-train the boat detector before fine-tuning on snake boat frames. All are CC BY 4.0 from Roboflow Universe, in YOLOv8 format. Images are **not** stored in git; fetch them with:
-
-```bash
-export ROBOFLOW_API_KEY=...      # free key from the Roboflow dashboard
-python data/download_datasets.py # -> data/external/<name>/
-```
-
-| Dataset | Images (train / valid / test) | Classes | Why it matters |
-|---|---|---|---|
-| [Dragon Boats v44](https://universe.roboflow.com/dragonwork/dragon-boats) | 14,231 (12,439 / 1,200 / 592) | `head`, `tail` | Bow and stern boxes: exactly what the boat-length speed method needs |
-| [Rowing Boats v2](https://universe.roboflow.com/william-laverty-kqauo/rowing-boats) | 2,795 (2,445 / 234 / 116) | `Rowing Boat` | General boat detector pre-training |
-| [Rowing_by_PH v3](https://universe.roboflow.com/rowing-llkwt/rowing_by_ph) | 137 (132 / 3 / 2) | `Boat`, `Oar` | Oar boxes for stroke-rhythm experiments (small) |
-
-Not available: *OldData* (Boat/Canoe/SUP/Person, 1,432 images) has no exportable version. The canoe sprint paper (Ziegler et al. 2026) has **no public data or code**. Its footage (4K, 25 fps; German Qualifiers 2023, 2023 World Championships Duisburg, 2024 World Cup Poznań) and 54 GPS/gyro tracks were collected with IAT Leipzig and the German Canoe Federation. The authors can be asked directly.
-
-No public snake boat dataset exists, so that has to be built (Video Catalog).
+See the **[Data collection roadmap](#️-data-collection-roadmap)** at the top. Details: [`data/DRIVE_FOLDER.md`](data/DRIVE_FOLDER.md) (what is in Drive), [`data/VIDEO_SOURCES.md`](data/VIDEO_SOURCES.md) (all sources), [`data/project_tracker.xlsx`](data/project_tracker.xlsx) (video catalog, race results, milestones). [`data/download_datasets.py`](data/download_datasets.py) re-downloads Roboflow datasets into `data/external/` (git-ignored) if you set `ROBOFLOW_API_KEY`.
 
 **Most useful footage for speed:** a camera fixed in one spot on the bank (pans and zooms are fine), no cuts, a race with a published time, and fixed landmarks visible on the shore.
-**Useful for training only:** handheld or moving-camera clips and close-ups. Good for detector and paddle-motion training, not for speed.
-
-Main footage sources: Kerala Tourism video gallery (Nehru Trophy, Champions Boat League legs, aerial videos), ZEE5 (official Nehru Trophy 2025 highlights), Star Sports (CBL broadcast partner), and footage we film ourselves from fixed positions on the bank (phone, ≥ 60 fps).
 
 ## 6. Project status
 
 | # | Milestone | Status |
 |---|---|---|
 | 0 | Problem definition & approach | ✅ Done |
-| 1 | Literature & dataset survey; public boat datasets downloaded | ✅ Done |
-| 2 | Video catalogue (target 30–50 candidate videos) | 🟡 In progress |
+| 1 | Literature & dataset survey; public boat datasets downloaded (in Drive) | ✅ Done |
+| 2 | Free race videos downloaded to Drive (roadmap step 1) | 🟡 Waiting on manual download |
 | 3 | Official results / course lengths / boat lengths collected | 🟡 In progress |
 | 4 | Annotation protocol (bow/stern, landmark gates, stroke counts) | ⬜ Not started |
 | 5 | Boat detector fine-tuned on snake boats | ⬜ Not started |
@@ -128,12 +170,7 @@ Main footage sources: Kerala Tourism video gallery (Nehru Trophy, Champions Boat
 | 10 | Generalise to other race types | ⬜ Not started |
 | 11 | Write-up / paper | ⬜ Not started |
 
-**Next actions**
-1. Fill the Video Catalog to 30–50 entries; prioritise fixed-camera, cut-free race footage with official times.
-2. Collect official times, course lengths and boat lengths for each catalogued race.
-3. Ask the canoe sprint paper's authors (Leipzig) whether they can share data or code.
-4. Baseline: train YOLO on Dragon Boats (head/tail) and test it on snake boat frames.
-5. Plan filming from fixed positions on the bank at an upcoming race.
+**Next actions:** see the [Data collection roadmap](#️-data-collection-roadmap).
 
 ## 7. Planned tech stack
 Python · PyTorch · Ultralytics YOLO · ByteTrack/BoT-SORT · OpenCV (optical flow, feature matching, homography) · MMPose/RTMPose or YOLO-pose · NumPy/SciPy (signal processing) · pandas.
