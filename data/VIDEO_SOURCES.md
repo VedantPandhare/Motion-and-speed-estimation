@@ -157,15 +157,19 @@ Downloaded files are not committed to this repo. Videos go to the Drive folder; 
 
 ### Datasets (5)
 
+All five are downloaded and in the Drive folder `05 Datasets` (Dec 17, 2026). Large ones are split into self-contained chunk zips (each has `data.yaml`); unzip all chunks of a dataset into one folder.
+
 | Source | Type | Event / year | License or terms | How to get it |
 |---|---|---|---|---|
-| [Roboflow: dragon-boats (dragonwork), v14](https://universe.roboflow.com/dragonwork/dragon-boats/dataset/14) | Roboflow Universe |  | License not stated on page: check; download needs a free Roboflow account (API key) | Script downloads if ROBOFLOW_API_KEY is set |
-| [Roboflow: Rowing Boats (William Laverty)](https://universe.roboflow.com/william-laverty-kqauo/rowing-boats) | Roboflow Universe |  | Check on page; download needs a free Roboflow account (API key) | Script downloads if ROBOFLOW_API_KEY is set |
+| [Roboflow: dragon-boats (dragonwork), v14](https://universe.roboflow.com/dragonwork/dragon-boats/dataset/14) | Roboflow Universe |  | CC BY 4.0 (v14 no longer exists; v32 downloaded) | Script downloads if ROBOFLOW_API_KEY is set |
+| [Roboflow: Rowing Boats (William Laverty)](https://universe.roboflow.com/william-laverty-kqauo/rowing-boats) | Roboflow Universe |  | CC BY 4.0 | Script downloads if ROBOFLOW_API_KEY is set |
 | [Roboflow: Kayak detection](https://universe.roboflow.com/studies-imjw8/kayak-detection/dataset/1) | Roboflow Universe |  | CC BY 4.0; download needs a free Roboflow account (API key) | Script downloads if ROBOFLOW_API_KEY is set |
-| [Roboflow: Vessel Segmentation (SRT)](https://universe.roboflow.com/srt-dpanj/vessel-segmentation) | Roboflow Universe |  | Check on page; download needs a free Roboflow account (API key) | Script downloads if ROBOFLOW_API_KEY is set |
-| [Roboflow: boat detection (cobras)](https://universe.roboflow.com/cobras/boat-detection-ltkwt) | Roboflow Universe |  | Check on page; download needs a free Roboflow account (API key) | Script downloads if ROBOFLOW_API_KEY is set |
+| [Roboflow: Vessel Segmentation (SRT)](https://universe.roboflow.com/srt-dpanj/vessel-segmentation) | Roboflow Universe |  | CC BY 4.0 | Script downloads if ROBOFLOW_API_KEY is set |
+| [Roboflow: boat detection (cobras)](https://universe.roboflow.com/cobras/boat-detection-ltkwt) | Roboflow Universe |  | Public Domain | Script downloads if ROBOFLOW_API_KEY is set |
 
 ### Papers (4)
+
+Downloaded to Drive `06 Papers` (split into page ranges): arXiv 2602.22941 and Young 2021. Not yet: ARrow EuroVis 2023 (site returned 502 errors) and Hildebrand ISBS.
 
 | Source | Type | Event / year | License or terms | How to get it |
 |---|---|---|---|---|
