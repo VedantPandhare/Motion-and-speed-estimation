@@ -4,6 +4,7 @@ What still has to be done **by hand on your own computer** to finish collecting 
 
 - Drive folder (account piyushxdev): **"Boat speed project - race videos and data"**
 - Full source list with links and licenses: [`VIDEO_SOURCES.md`](VIDEO_SOURCES.md)
+- What is in the Drive folder: [`DRIVE_FOLDER.md`](DRIVE_FOLDER.md). Drive holds data only; scripts and notes are in this repo.
 - Last updated: 2026-12-17
 
 ## Already done (no action needed)
@@ -20,12 +21,12 @@ Wikimedia Commons refuses downloads from cloud servers (HTTP 429), so Claude's c
 
 ## 1. Kerala snake boat videos (do first)
 
-- [ ] Run the Kerala downloader in PowerShell (script in this repo: [`download_kerala_videos.ps1`](download_kerala_videos.ps1), also in Drive as `download_kerala_videos_v2.ps1`):
+- [ ] Run the Kerala downloader in PowerShell (script in this repo: [`scripts/download_kerala_videos.ps1`](scripts/download_kerala_videos.ps1)):
   ```powershell
-  powershell -ExecutionPolicy Bypass -File .\data\download_kerala_videos.ps1 -Contact "your email or GitHub URL"
+  powershell -ExecutionPolicy Bypass -File .\data\scripts\download_kerala_videos.ps1 -Contact "your email or GitHub URL"
   ```
   Saves to `Desktop\Boat race videos\01 Snake boat races (Kerala)`. Re-run it if it stops; it skips finished files.
-- [ ] If it keeps failing with 429: download by hand. Open each `page` link in `commons_manifest_kerala_videos.csv` and click **Download** on the Commons page.
+- [ ] If it keeps failing with 429: download by hand. Open each `page` link in [`manifests/commons_manifest_kerala_videos.csv`](manifests/commons_manifest_kerala_videos.csv) and click **Download** on the Commons page.
 - [ ] Check all 17 videos play (one of them, *Wiki Loves Onam 2024*, is ~800 MB).
 - [ ] Upload them to Drive `01 Snake boat races (Kerala)` (drag and drop on drive.google.com, or save into the Google Drive for desktop folder).
 - [ ] Also get the 2 extra Kerala clips listed in `VIDEO_SOURCES.md` but not in the manifest: *PunnamadaStartingpointBridge.webm* and *Sree Narayana Jayanthi Boat Race (Wiki Loves Onam 2024)*.
@@ -34,13 +35,13 @@ Wikimedia Commons refuses downloads from cloud servers (HTTP 429), so Claude's c
 
 ## 2. Other race videos (rowing, canoe, dragon boat)
 
-Use `fetch_free_boat_data_v3.py` from Drive `00 Index and tools` (the most complete script: Commons, Pexels, archive.org, Mixkit).
+Use [`scripts/fetch_free_boat_data_v3.py`](scripts/fetch_free_boat_data_v3.py) (the most complete script: Commons, Pexels, archive.org, Mixkit). Older versions are in `scripts/old/`.
 
 - [ ] Open the script and change the `UA = ...` line (line 54) to include your contact, e.g.
   `UA = "BoatSpeedDatasetCollector/1.0 (computer-vision research; contact: YOUR_EMAIL)"`
 - [ ] Do a dry run first to see what it will fetch:
-  `python fetch_free_boat_data_v3.py --out "<Drive folder>" --dry-run`
-- [ ] Run it for real (drop `--dry-run`). It writes license manifests to `00 Index and tools`.
+  `python data/scripts/fetch_free_boat_data_v3.py --out "<Drive folder>" --dry-run`
+- [ ] Run it for real (drop `--dry-run`). It writes license manifests to `00 Index and tools` inside `--out`: copy them into `data/manifests/` in this repo and commit them, then delete them from Drive.
 - [ ] Check the counts against `VIDEO_SOURCES.md` Part A: dragon boat 31, rowing 46, canoe/kayak 25 sources.
 - [ ] Note: archive.org items marked **ND** must not be shared edited; **NC** is fine for research only.
 
@@ -60,7 +61,7 @@ Use `fetch_free_boat_data_v3.py` from Drive `00 Index and tools` (the most compl
 
 ## 5. Ground truth for validation
 
-Fill these in `project_tracker.xlsx` (sheets *Race Results* and *Video Catalog*) and the Drive doc *Race facts - course lengths and finish times*.
+Fill these in `project_tracker.xlsx` (sheets *Race Results* and *Video Catalog*) and [`RACE_FACTS.md`](RACE_FACTS.md).
 
 - [ ] Official finish times for every race/heat you have video of (NTBR 2024, 2025, 2026 heats and finals).
 - [ ] Course length for each venue (Punnamada NTBR course, CBL venues).

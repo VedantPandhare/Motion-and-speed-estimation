@@ -74,7 +74,7 @@ Estimating boat speed, stroke rate and crew synchronisation in rowing/paddling r
 
 ## 5. Data
 
-**What's left to collect, step by step: [`data/DATA_COLLECTION_CHECKLIST.md`](data/DATA_COLLECTION_CHECKLIST.md).** Every source found so far (free vs. needs permission): [`data/VIDEO_SOURCES.md`](data/VIDEO_SOURCES.md). Downloaded files live in the Google Drive folder *Boat speed project - race videos and data*, not in git.
+**What's left to collect, step by step: [`data/DATA_COLLECTION_CHECKLIST.md`](data/DATA_COLLECTION_CHECKLIST.md).** Every source found so far (free vs. needs permission): [`data/VIDEO_SOURCES.md`](data/VIDEO_SOURCES.md). Downloaded data (videos, datasets, PDFs) lives only in the Google Drive folder *Boat speed project - race videos and data* ([`data/DRIVE_FOLDER.md`](data/DRIVE_FOLDER.md)); scripts, source indexes ([`data/source_index/`](data/source_index/)), race facts ([`data/RACE_FACTS.md`](data/RACE_FACTS.md)) and notes live in git.
 
 All candidate footage, official results and related datasets are tracked in **[`data/project_tracker.xlsx`](data/project_tracker.xlsx)**:
 

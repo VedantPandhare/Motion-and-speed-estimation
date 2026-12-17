@@ -1,8 +1,8 @@
 # Video and data sources
 
-Index of the race footage, datasets and papers collected for the boat speed project (Dec 17, 2026). It covers the three source index sheets and the Commons Video Catalog kept in the project's Google Drive folder ("Boat speed project - race videos and data"). Snake boat (Kerala) sources come first.
+Index of the race footage, datasets and papers collected for the boat speed project (Dec 17, 2026). It covers the three source index sheets and the Commons Video Catalog, now in [`source_index/`](source_index/) (CSV). Downloaded data lives in the Google Drive folder "Boat speed project - race videos and data" ([`DRIVE_FOLDER.md`](DRIVE_FOLDER.md)). Snake boat (Kerala) sources come first.
 
-- **Part A, free to download:** 135 sources. Their license or terms allow download. Most are fetched by `fetch_free_boat_data_v3.py` (in the Drive folder), which needs no API key except for the Roboflow datasets. Credit the author where the license says CC BY or CC BY-SA. NC means non-commercial use only; ND means don't share edited copies.
+- **Part A, free to download:** 135 sources. Their license or terms allow download. Most are fetched by [`scripts/fetch_free_boat_data_v3.py`](scripts/fetch_free_boat_data_v3.py), which needs no API key except for the Roboflow datasets. Credit the author where the license says CC BY or CC BY-SA. NC means non-commercial use only; ND means don't share edited copies.
 - **Part B, needs permission:** 81 sources. They can be watched but not downloaded (YouTube, broadcasters, official sites, restricted licenses). The "Who to ask" column says whose permission is needed.
 
 Downloaded files are not committed to this repo. Videos go to the Drive folder; datasets go to `data/external/` (git-ignored).
